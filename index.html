@@ -1,0 +1,1579 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>banner-design-pro — A case study</title>
+<meta name="description" content="A Claude Code skill that turns a single command into multi-format, art-directed banners. Built by Saurav Keshari." />
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Inter:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+
+<style>
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+  :root {
+    --bg: #f4f1e8;
+    --bg-alt: #ebe6d4;
+    --ink: #1a1a1a;
+    --ink-soft: #4a4a45;
+    --ink-mute: #8a8678;
+    --rule: #1a1a1a;
+    --accent: #c4451c;
+    --tag-bg: #1a1a1a;
+    --tag-ink: #f4f1e8;
+    --serif: 'Instrument Serif', 'Times New Roman', serif;
+    --sans: 'Inter', system-ui, -apple-system, sans-serif;
+    --mono: 'IBM Plex Mono', ui-monospace, 'Courier New', monospace;
+    --max: 1240px;
+  }
+
+  html { scroll-behavior: smooth; }
+  body {
+    background: var(--bg);
+    color: var(--ink);
+    font-family: var(--sans);
+    font-size: 17px;
+    line-height: 1.55;
+    -webkit-font-smoothing: antialiased;
+    text-rendering: optimizeLegibility;
+  }
+
+  a { color: inherit; text-decoration: none; }
+  a:hover { color: var(--accent); }
+
+  /* ============ NAV ============ */
+  .nav {
+    border-bottom: 1px solid var(--rule);
+    padding: 18px 32px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    position: sticky; top: 0;
+    background: var(--bg);
+    z-index: 100;
+  }
+  .nav-brand { display: inline-flex; align-items: center; line-height: 1; }
+  .nav-links { align-items: center; }
+  .nav-links a { display: inline-flex; align-items: center; line-height: 1; }
+  .nav-brand {
+    font-family: var(--mono);
+    font-size: 13px;
+    font-weight: 500;
+    letter-spacing: 0.02em;
+  }
+  .nav-brand::before {
+    content: "●";
+    color: var(--accent);
+    margin-right: 8px;
+  }
+  .nav-links {
+    display: flex;
+    gap: 28px;
+    font-family: var(--mono);
+    font-size: 13px;
+  }
+  .nav-links a { opacity: 0.7; transition: opacity 0.2s; }
+  .nav-links a:hover { opacity: 1; color: var(--accent); }
+  .nav-cta {
+    opacity: 1 !important;
+    background: var(--ink);
+    color: var(--bg) !important;
+    padding: 8px 14px;
+    margin-left: 8px;
+    letter-spacing: 0.05em;
+    transition: background 0.15s, color 0.15s;
+  }
+  .nav-cta:hover {
+    background: var(--accent);
+    color: var(--bg) !important;
+  }
+
+  /* ============ HERO ============ */
+  .hero {
+    padding: 100px 32px 80px;
+    border-bottom: 1px solid var(--rule);
+    position: relative;
+    overflow: hidden;
+  }
+  .hero-inner {
+    max-width: var(--max);
+    margin: 0 auto;
+    display: grid;
+    grid-template-columns: 1.05fr 0.95fr;
+    gap: 64px;
+    align-items: start;
+  }
+  .hero-left { min-width: 0; }
+  .hero-right {
+    position: relative;
+    height: 560px;
+    min-width: 0;
+  }
+  .meta-row {
+    display: flex;
+    gap: 48px;
+    font-family: var(--mono);
+    font-size: 12px;
+    text-transform: uppercase;
+    letter-spacing: 0.1em;
+    color: var(--ink-mute);
+    margin-bottom: 48px;
+    padding-bottom: 16px;
+    border-bottom: 1px dashed var(--ink-mute);
+  }
+  .meta-row span strong {
+    color: var(--ink);
+    font-weight: 500;
+  }
+
+  .eyebrow {
+    font-family: var(--mono);
+    font-size: 12px;
+    text-transform: uppercase;
+    letter-spacing: 0.18em;
+    color: var(--accent);
+    margin-bottom: 24px;
+  }
+  .hero h1 {
+    font-family: var(--serif);
+    font-size: clamp(48px, 6.6vw, 100px);
+    line-height: 0.95;
+    font-weight: 400;
+    letter-spacing: -0.02em;
+    margin-bottom: 28px;
+    max-width: 12ch;
+  }
+  .hero h1 em {
+    font-style: italic;
+    color: var(--accent);
+  }
+  .hero-sub {
+    font-family: var(--serif);
+    font-size: clamp(22px, 2.4vw, 30px);
+    line-height: 1.4;
+    font-style: italic;
+    color: var(--ink-soft);
+    max-width: 36ch;
+    margin-bottom: 56px;
+  }
+
+  .cta-row { display: flex; gap: 16px; flex-wrap: wrap; }
+  .btn {
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+    padding: 14px 24px;
+    font-family: var(--mono);
+    font-size: 13px;
+    font-weight: 500;
+    letter-spacing: 0.02em;
+    border: 1px solid var(--rule);
+    background: transparent;
+    color: var(--ink);
+    cursor: pointer;
+    transition: all 0.15s ease;
+    text-transform: uppercase;
+  }
+  .btn:hover { background: var(--ink); color: var(--bg); }
+  .btn-primary { background: var(--ink); color: var(--bg); }
+  .btn-primary:hover { background: var(--accent); border-color: var(--accent); color: var(--bg); }
+  .btn .arr { transition: transform 0.15s; }
+  .btn:hover .arr { transform: translateX(3px); }
+
+  /* ============ HERO COLLAGE ============ */
+  .collage {
+    position: absolute;
+    inset: 0;
+  }
+  .sample {
+    position: absolute;
+    border: 1px solid var(--rule);
+    box-shadow: 4px 4px 0 var(--ink);
+    overflow: hidden;
+    transition: transform 0.3s cubic-bezier(.2,.8,.2,1), box-shadow 0.3s;
+    cursor: default;
+  }
+  .sample:hover {
+    transform: translateY(-4px) rotate(0deg) !important;
+    box-shadow: 8px 8px 0 var(--accent);
+    z-index: 20 !important;
+  }
+  .sample-tag {
+    position: absolute;
+    top: -1px;
+    left: 12px;
+    background: var(--ink);
+    color: var(--bg);
+    font-family: var(--mono);
+    font-size: 9px;
+    text-transform: uppercase;
+    letter-spacing: 0.15em;
+    padding: 4px 8px;
+    z-index: 5;
+  }
+
+  /* Sample 1 — Minimalist (Twitter header 3:1) */
+  .s1 {
+    top: 8px; left: 0;
+    width: 360px; height: 130px;
+    transform: rotate(-3deg);
+    background: #faf7f0;
+    z-index: 4;
+  }
+  .s1-inner {
+    height: 100%;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    padding: 0 24px;
+  }
+  .s1-inner h4 {
+    font-family: var(--serif);
+    font-size: 26px;
+    line-height: 1;
+    color: var(--ink);
+    letter-spacing: -0.01em;
+    margin-bottom: 6px;
+  }
+  .s1-inner h4 em { color: var(--accent); font-style: italic; }
+  .s1-inner small {
+    font-family: var(--mono);
+    font-size: 9px;
+    text-transform: uppercase;
+    letter-spacing: 0.15em;
+    color: var(--ink-mute);
+  }
+
+  /* Sample 2 — Bold typography (square IG) */
+  .s2 {
+    top: 145px; left: 18px;
+    width: 175px; height: 175px;
+    transform: rotate(2deg);
+    background: var(--ink);
+    z-index: 5;
+  }
+  .s2-inner {
+    height: 100%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 16px;
+    text-align: center;
+  }
+  .s2-inner h4 {
+    font-family: var(--serif);
+    font-size: 56px;
+    line-height: 0.85;
+    color: var(--bg);
+    letter-spacing: -0.04em;
+    font-style: italic;
+  }
+  .s2-inner h4 em { color: var(--accent); font-style: normal; }
+
+  /* Sample 3 — Gradient/glassmorphism (4:5) */
+  .s3 {
+    top: 120px; left: 215px;
+    width: 175px; height: 220px;
+    transform: rotate(-2deg);
+    background: linear-gradient(135deg, #ff6b9d 0%, #c44569 50%, #6c5ce7 100%);
+    z-index: 6;
+  }
+  .s3-glass {
+    position: absolute;
+    bottom: 16px;
+    left: 16px;
+    right: 16px;
+    background: rgba(255, 255, 255, 0.18);
+    backdrop-filter: blur(12px);
+    -webkit-backdrop-filter: blur(12px);
+    border: 1px solid rgba(255, 255, 255, 0.3);
+    padding: 14px 16px;
+  }
+  .s3-glass h4 {
+    font-family: var(--sans);
+    font-weight: 600;
+    font-size: 14px;
+    color: #fff;
+    line-height: 1.2;
+    margin-bottom: 4px;
+  }
+  .s3-glass small {
+    font-family: var(--mono);
+    font-size: 9px;
+    color: rgba(255, 255, 255, 0.85);
+    letter-spacing: 0.1em;
+  }
+  .s3-orb {
+    position: absolute;
+    width: 70px; height: 70px;
+    background: rgba(255, 255, 255, 0.3);
+    border-radius: 50%;
+    top: 24px; right: 20px;
+    filter: blur(2px);
+  }
+
+  /* Sample 4 — Editorial / photo (16:9-ish) */
+  .s4 {
+    top: 360px; left: 30px;
+    width: 230px; height: 130px;
+    transform: rotate(-1deg);
+    background: #d4c5a0;
+    z-index: 7;
+    display: flex;
+  }
+  .s4-img {
+    width: 90px;
+    height: 100%;
+    background:
+      radial-gradient(circle at 30% 40%, #c4451c 0%, transparent 60%),
+      radial-gradient(circle at 70% 70%, #1a1a1a 0%, transparent 50%),
+      #8a4a2a;
+    flex-shrink: 0;
+  }
+  .s4-text {
+    flex: 1;
+    padding: 14px 16px;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+  }
+  .s4-text small {
+    font-family: var(--mono);
+    font-size: 8px;
+    text-transform: uppercase;
+    letter-spacing: 0.18em;
+    color: #6b5e3a;
+  }
+  .s4-text h4 {
+    font-family: var(--serif);
+    font-size: 22px;
+    line-height: 1;
+    color: var(--ink);
+    letter-spacing: -0.01em;
+    font-style: italic;
+  }
+  .s4-text .cta {
+    font-family: var(--mono);
+    font-size: 8px;
+    text-transform: uppercase;
+    letter-spacing: 0.15em;
+    color: var(--accent);
+    align-self: flex-start;
+    border-bottom: 1px solid var(--accent);
+  }
+
+  /* Sample 5 — Neon/cyberpunk (LinkedIn-ish) */
+  .s5 {
+    top: 380px; left: 270px;
+    width: 240px; height: 110px;
+    transform: rotate(3deg);
+    background: #0a0a14;
+    z-index: 8;
+    overflow: hidden;
+  }
+  .s5::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background-image:
+      linear-gradient(rgba(255, 0, 200, 0.08) 1px, transparent 1px),
+      linear-gradient(90deg, rgba(255, 0, 200, 0.08) 1px, transparent 1px);
+    background-size: 20px 20px;
+  }
+  .s5-inner {
+    position: relative;
+    height: 100%;
+    padding: 16px 18px;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+  }
+  .s5-inner h4 {
+    font-family: var(--mono);
+    font-size: 20px;
+    font-weight: 600;
+    color: #00ff9d;
+    text-shadow: 0 0 12px rgba(0, 255, 157, 0.6);
+    letter-spacing: 0.02em;
+    line-height: 1;
+  }
+  .s5-inner .glow-line {
+    height: 1px;
+    background: linear-gradient(90deg, #ff00c8, transparent);
+    box-shadow: 0 0 8px #ff00c8;
+    margin: 6px 0;
+  }
+  .s5-inner small {
+    font-family: var(--mono);
+    font-size: 9px;
+    color: #ff00c8;
+    text-shadow: 0 0 6px rgba(255, 0, 200, 0.5);
+    letter-spacing: 0.15em;
+    text-transform: uppercase;
+  }
+
+  /* Caption under collage */
+  .collage-caption {
+    position: absolute;
+    bottom: -8px;
+    right: 0;
+    font-family: var(--mono);
+    font-size: 11px;
+    color: var(--ink-mute);
+    letter-spacing: 0.05em;
+    z-index: 1;
+  }
+  .collage-caption strong {
+    color: var(--ink);
+    font-weight: 500;
+  }
+
+  /* ============ MARQUEE ============ */
+  .marquee {
+    border-bottom: 1px solid var(--rule);
+    overflow: hidden;
+    padding: 18px 0;
+    background: var(--bg);
+  }
+  .marquee-track {
+    display: flex;
+    gap: 64px;
+    white-space: nowrap;
+    animation: scroll 40s linear infinite;
+    font-family: var(--serif);
+    font-size: 22px;
+    font-style: italic;
+    color: var(--ink-soft);
+  }
+  .marquee-track span::after {
+    content: "✦";
+    margin-left: 64px;
+    color: var(--accent);
+    font-style: normal;
+  }
+  @keyframes scroll {
+    from { transform: translateX(0); }
+    to { transform: translateX(-50%); }
+  }
+
+  /* ============ SECTIONS ============ */
+  section {
+    padding: 100px 32px;
+    border-bottom: 1px solid var(--rule);
+  }
+  .section-inner {
+    max-width: var(--max);
+    margin: 0 auto;
+  }
+  .section-header {
+    display: grid;
+    grid-template-columns: 1fr 2fr;
+    gap: 48px;
+    margin-bottom: 80px;
+    align-items: end;
+  }
+  .section-num {
+    font-family: var(--mono);
+    font-size: 12px;
+    color: var(--ink-mute);
+    text-transform: uppercase;
+    letter-spacing: 0.1em;
+  }
+  .section-num::before {
+    content: "";
+    display: inline-block;
+    width: 32px;
+    height: 1px;
+    background: var(--ink);
+    margin-right: 14px;
+    vertical-align: middle;
+  }
+  h2 {
+    font-family: var(--serif);
+    font-size: clamp(40px, 6vw, 76px);
+    font-weight: 400;
+    line-height: 1;
+    letter-spacing: -0.015em;
+  }
+  h2 em { font-style: italic; color: var(--accent); }
+
+  /* ============ PROBLEM ============ */
+  .problem-grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 0;
+    border-top: 1px solid var(--rule);
+    border-left: 1px solid var(--rule);
+  }
+  .problem-card {
+    border-right: 1px solid var(--rule);
+    border-bottom: 1px solid var(--rule);
+    padding: 48px 40px;
+    background: var(--bg);
+    transition: background 0.2s;
+  }
+  .problem-card:hover { background: var(--bg-alt); }
+  .problem-card .num {
+    font-family: var(--mono);
+    font-size: 12px;
+    color: var(--accent);
+    margin-bottom: 24px;
+    letter-spacing: 0.1em;
+  }
+  .problem-card h3 {
+    font-family: var(--serif);
+    font-size: 32px;
+    font-weight: 400;
+    line-height: 1.15;
+    margin-bottom: 16px;
+    letter-spacing: -0.01em;
+  }
+  .problem-card p {
+    font-size: 16px;
+    color: var(--ink-soft);
+    line-height: 1.6;
+  }
+
+  /* ============ HOW IT WORKS ============ */
+  .steps {
+    display: flex;
+    flex-direction: column;
+  }
+  .step {
+    display: grid;
+    grid-template-columns: 100px 1fr 1.5fr;
+    gap: 48px;
+    padding: 48px 0;
+    border-top: 1px solid var(--rule);
+    align-items: start;
+  }
+  .step:last-child { border-bottom: 1px solid var(--rule); }
+  .step-num {
+    font-family: var(--serif);
+    font-size: 72px;
+    font-style: italic;
+    line-height: 0.9;
+    color: var(--accent);
+  }
+  .step-title h3 {
+    font-family: var(--serif);
+    font-size: 38px;
+    font-weight: 400;
+    line-height: 1.05;
+    letter-spacing: -0.01em;
+    margin-bottom: 12px;
+  }
+  .step-title .micro {
+    font-family: var(--mono);
+    font-size: 11px;
+    color: var(--ink-mute);
+    text-transform: uppercase;
+    letter-spacing: 0.1em;
+  }
+  .step-body {
+    font-size: 16px;
+    color: var(--ink-soft);
+    line-height: 1.65;
+  }
+  .step-body code {
+    font-family: var(--mono);
+    font-size: 13px;
+    background: var(--bg-alt);
+    padding: 2px 8px;
+    border: 1px solid var(--rule);
+  }
+
+  /* ============ STRUCTURE ============ */
+  .structure-wrap {
+    display: grid;
+    grid-template-columns: 1.2fr 1fr;
+    gap: 64px;
+    align-items: start;
+  }
+  .filetree {
+    background: var(--ink);
+    color: var(--bg);
+    font-family: var(--mono);
+    font-size: 14px;
+    padding: 32px 40px;
+    border: 1px solid var(--rule);
+  }
+  .tree-row {
+    display: grid;
+    grid-template-columns: 28px minmax(180px, auto) 1fr;
+    column-gap: 16px;
+    align-items: baseline;
+    padding: 6px 0;
+  }
+  .tree-row.tree-root {
+    grid-template-columns: 1fr;
+    padding-bottom: 14px;
+    margin-bottom: 8px;
+    border-bottom: 1px dashed #333;
+  }
+  .tree-row.tree-nest { padding-left: 28px; }
+  .tree-prefix { color: #6a6a72; user-select: none; }
+  .tree-name { color: var(--bg); }
+  .tree-name.accent { color: var(--accent); font-weight: 500; }
+  .tree-name.dot   { color: #888; }
+  .tree-comment {
+    color: #888;
+    font-size: 12px;
+    letter-spacing: 0.02em;
+  }
+  .tree-comment::before {
+    content: "# ";
+    color: #555;
+  }
+  .structure-text h3 {
+    font-family: var(--serif);
+    font-size: 32px;
+    font-weight: 400;
+    margin-bottom: 24px;
+    line-height: 1.15;
+  }
+  .structure-text p {
+    color: var(--ink-soft);
+    margin-bottom: 20px;
+    font-size: 16px;
+  }
+  .structure-text ul {
+    list-style: none;
+  }
+  .structure-text li {
+    font-family: var(--mono);
+    font-size: 13px;
+    padding: 12px 0;
+    border-bottom: 1px dashed var(--ink-mute);
+    display: flex;
+    justify-content: space-between;
+  }
+  .structure-text li:last-child { border-bottom: none; }
+  .structure-text li span:last-child { color: var(--ink-mute); }
+
+  /* ============ INSTALL ============ */
+  .install-tabs {
+    display: flex;
+    gap: 0;
+    border: 1px solid var(--rule);
+    border-bottom: none;
+    background: var(--bg-alt);
+  }
+  .tab {
+    padding: 16px 24px;
+    font-family: var(--mono);
+    font-size: 12px;
+    text-transform: uppercase;
+    letter-spacing: 0.1em;
+    cursor: pointer;
+    border-right: 1px solid var(--rule);
+    color: var(--ink-mute);
+    transition: all 0.15s;
+    background: var(--bg-alt);
+  }
+  .tab:last-child { border-right: none; }
+  .tab.active {
+    background: var(--ink);
+    color: var(--bg);
+  }
+  .tab:hover:not(.active) { background: var(--bg); color: var(--ink); }
+  .install-block {
+    background: var(--ink);
+    color: var(--bg);
+    font-family: var(--mono);
+    font-size: 14px;
+    padding: 32px 40px;
+    line-height: 1.8;
+    border: 1px solid var(--rule);
+    overflow-x: auto;
+    position: relative;
+  }
+  .install-block .prompt { color: var(--ink-mute); user-select: none; }
+  .install-block .cmd { color: var(--bg); }
+  .install-block .arg { color: var(--accent); }
+  .install-block .pane { display: none; }
+  .install-block .pane.active { display: block; }
+  .copy-btn {
+    position: absolute;
+    top: 24px;
+    right: 24px;
+    background: transparent;
+    color: var(--bg);
+    border: 1px solid var(--ink-mute);
+    padding: 8px 14px;
+    font-family: var(--mono);
+    font-size: 11px;
+    cursor: pointer;
+    text-transform: uppercase;
+    letter-spacing: 0.1em;
+    transition: all 0.15s;
+  }
+  .copy-btn:hover { border-color: var(--accent); color: var(--accent); }
+
+  .post-install {
+    margin-top: 32px;
+    padding: 24px 32px;
+    background: var(--bg-alt);
+    border: 1px solid var(--rule);
+    font-family: var(--mono);
+    font-size: 14px;
+    color: var(--ink-soft);
+  }
+  .post-install strong { color: var(--accent); margin-right: 12px; }
+
+  /* ============ COMPANION ============ */
+  .companion-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 0;
+    border-top: 1px solid var(--rule);
+    border-left: 1px solid var(--rule);
+  }
+  .companion-card {
+    border-right: 1px solid var(--rule);
+    border-bottom: 1px solid var(--rule);
+    padding: 32px 28px;
+  }
+  .companion-card code {
+    font-family: var(--mono);
+    font-size: 13px;
+    color: var(--accent);
+    font-weight: 500;
+  }
+  .companion-card p {
+    margin-top: 12px;
+    color: var(--ink-soft);
+    font-size: 15px;
+    line-height: 1.5;
+  }
+
+  /* ============ CTA BLOCK ============ */
+  .cta-block {
+    background: var(--ink);
+    color: var(--bg);
+    text-align: center;
+    padding: 140px 32px;
+  }
+  .cta-block h2 {
+    color: var(--bg);
+    max-width: 18ch;
+    margin: 0 auto 32px;
+  }
+  .cta-block h2 em { color: var(--accent); }
+  .cta-block p {
+    font-family: var(--serif);
+    font-style: italic;
+    font-size: 22px;
+    color: var(--ink-mute);
+    max-width: 50ch;
+    margin: 0 auto 56px;
+  }
+  .cta-block .btn { color: var(--bg); border-color: var(--bg); }
+  .cta-block .btn:hover { background: var(--bg); color: var(--ink); }
+  .cta-block .btn-primary { background: var(--accent); border-color: var(--accent); }
+  .cta-block .btn-primary:hover { background: var(--bg); color: var(--ink); border-color: var(--bg); }
+
+  /* ============ FOOTER ============ */
+  footer {
+    padding: 20px 32px;
+    font-family: var(--mono);
+    font-size: 11px;
+    color: var(--ink-mute);
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 16px;
+  }
+  footer a { color: var(--ink); }
+  footer a:hover { color: var(--accent); }
+
+  /* ============ RESULTS MARQUEE ============ */
+  .results {
+    background: var(--bg);
+    border-bottom: 1px solid var(--rule);
+    padding: 80px 0 90px;
+    overflow: hidden;
+  }
+  .results-head {
+    max-width: var(--max);
+    margin: 0 auto 48px;
+    padding: 0 32px;
+    display: grid;
+    grid-template-columns: 1fr 2fr;
+    gap: 48px;
+    align-items: end;
+  }
+  .results-head h2 {
+    font-family: var(--serif);
+    font-size: clamp(40px, 6vw, 76px);
+    font-weight: 400;
+    line-height: 1;
+    letter-spacing: -0.015em;
+  }
+  .results-head h2 em { font-style: italic; color: var(--accent); }
+  .results-track-wrap {
+    overflow: hidden;
+    width: 100%;
+    -webkit-mask-image: linear-gradient(90deg, transparent 0, #000 6%, #000 94%, transparent 100%);
+            mask-image: linear-gradient(90deg, transparent 0, #000 6%, #000 94%, transparent 100%);
+  }
+  .results-track {
+    display: flex;
+    gap: 24px;
+    width: max-content;
+    animation: results-scroll 56s linear infinite;
+  }
+  .results-track:hover { animation-play-state: paused; }
+
+  @keyframes results-scroll {
+    from { transform: translateX(0); }
+    to   { transform: translateX(-50%); }
+  }
+
+  .banner-tile {
+    width: 250px;
+    height: 250px;
+    flex-shrink: 0;
+    border: 1px solid var(--rule);
+    box-shadow: 4px 4px 0 var(--ink);
+    overflow: hidden;
+    background: #111;
+    position: relative;
+    transition: transform 0.25s ease, box-shadow 0.25s ease;
+  }
+  .banner-tile:hover {
+    transform: translateY(-4px);
+    box-shadow: 6px 6px 0 var(--accent);
+  }
+  .banner-tile img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    display: block;
+    pointer-events: none;
+  }
+
+  /* ============ TERMINAL DEMO ============ */
+  .demo-section {
+    background: var(--bg-alt);
+  }
+  .demo-wrap {
+    display: grid;
+    grid-template-columns: 1fr 2fr;
+    gap: 64px;
+    align-items: start;
+  }
+  .demo-text h3 {
+    font-family: var(--serif);
+    font-size: 36px;
+    font-weight: 400;
+    line-height: 1.05;
+    letter-spacing: -0.01em;
+    margin-bottom: 20px;
+  }
+  .demo-text h3 em { font-style: italic; color: var(--accent); }
+  .demo-text p {
+    font-size: 16px;
+    color: var(--ink-soft);
+    line-height: 1.6;
+    margin-bottom: 24px;
+  }
+  .demo-text ul {
+    list-style: none;
+    border-top: 1px dashed var(--ink-mute);
+  }
+  .demo-text li {
+    font-family: var(--mono);
+    font-size: 12px;
+    padding: 12px 0;
+    border-bottom: 1px dashed var(--ink-mute);
+    display: flex;
+    justify-content: space-between;
+    text-transform: uppercase;
+    letter-spacing: 0.06em;
+  }
+  .demo-text li span:first-child { color: var(--ink-mute); }
+  .demo-text li span:last-child { color: var(--ink); font-weight: 500; }
+
+  .terminal {
+    background: #0e0e12;
+    border: 1px solid var(--rule);
+    box-shadow: 8px 8px 0 var(--ink);
+    overflow: hidden;
+    font-family: var(--mono);
+  }
+  .term-bar {
+    background: #1a1a20;
+    padding: 12px 16px;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    border-bottom: 1px solid #2a2a32;
+  }
+  .term-dot {
+    width: 12px;
+    height: 12px;
+    border-radius: 50%;
+  }
+  .term-dot.r { background: #ff5f57; }
+  .term-dot.y { background: #febc2e; }
+  .term-dot.g { background: #28c840; }
+  .term-title {
+    flex: 1;
+    text-align: center;
+    font-size: 11px;
+    color: #6a6a78;
+    letter-spacing: 0.05em;
+  }
+  .term-replay {
+    background: transparent;
+    border: 1px solid #3a3a44;
+    color: #8a8a96;
+    font-family: var(--mono);
+    font-size: 10px;
+    padding: 4px 10px;
+    cursor: pointer;
+    text-transform: uppercase;
+    letter-spacing: 0.1em;
+    transition: all 0.15s;
+  }
+  .term-replay:hover {
+    color: var(--accent);
+    border-color: var(--accent);
+  }
+  .term-body {
+    padding: 24px 28px;
+    height: 520px;
+    font-size: 13px;
+    line-height: 1.7;
+    color: #d4d4dc;
+    white-space: pre-wrap;
+    word-break: break-word;
+    overflow-y: auto;
+  }
+  .term-body::-webkit-scrollbar { width: 6px; }
+  .term-body::-webkit-scrollbar-thumb { background: #2a2a32; }
+  .term-line {
+    display: block;
+    opacity: 0;
+    animation: lineIn 0.18s ease forwards;
+  }
+  @keyframes lineIn {
+    from { opacity: 0; transform: translateY(2px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+  .term-cursor {
+    display: inline-block;
+    width: 8px;
+    height: 14px;
+    background: #d4d4dc;
+    vertical-align: text-bottom;
+    margin-left: 2px;
+    animation: blink 1s steps(2) infinite;
+  }
+  @keyframes blink {
+    50% { opacity: 0; }
+  }
+  .c-cmd { color: #d4d4dc; }
+  .c-prompt { color: #c4451c; }
+  .c-q { color: #febc2e; }
+  .c-pick { color: #28c840; }
+  .c-spin { color: #6a9bff; }
+  .c-ok { color: #28c840; }
+  .c-dim { color: #6a6a78; }
+  .c-path { color: #c4451c; }
+  .c-file { color: #d4d4dc; }
+  .c-accent { color: #ff66c4; font-weight: 500; }
+
+  /* ============ RESPONSIVE ============ */
+  @media (max-width: 1080px) {
+    .hero-inner { grid-template-columns: 1fr; gap: 48px; }
+    .hero-right { height: 480px; max-width: 540px; }
+  }
+
+  @media (max-width: 880px) {
+    .nav { padding: 14px 20px; }
+    .nav-links { display: none; }
+    .hero { padding: 80px 20px 60px; }
+    .hero-right { height: 440px; transform: scale(0.92); transform-origin: top left; }
+    section { padding: 64px 20px; }
+    .section-header { grid-template-columns: 1fr; gap: 24px; margin-bottom: 48px; }
+    .problem-grid, .companion-grid { grid-template-columns: 1fr; }
+    .step { grid-template-columns: 1fr; gap: 16px; padding: 32px 0; }
+    .step-num { font-size: 56px; }
+    .structure-wrap { grid-template-columns: 1fr; gap: 32px; }
+    .filetree, .install-block { padding: 24px 20px; font-size: 12px; }
+    .cta-block { padding: 80px 20px; }
+    .meta-row { flex-direction: column; gap: 8px; }
+    footer { flex-direction: column; }
+    .demo-wrap { grid-template-columns: 1fr; gap: 32px; }
+    .term-body { padding: 16px 18px; font-size: 11px; height: 400px; }
+  }
+
+  @media (max-width: 1080px) {
+    .demo-wrap { grid-template-columns: 1fr; gap: 40px; }
+  }
+</style>
+</head>
+
+<body>
+
+<!-- ============ NAV ============ -->
+<nav class="nav">
+  <div class="nav-brand">banner-design-pro</div>
+  <div class="nav-links">
+    <a href="#problem">Problem</a>
+    <a href="#how">How it works</a>
+    <a href="#demo">Demo</a>
+    <a href="#results">Results</a>
+    <a href="#install">How to install</a>
+    <a href="https://github.com/sauravg666/banner-design-pro" target="_blank" class="nav-cta">★ View on GitHub ↗</a>
+  </div>
+</nav>
+
+<!-- ============ HERO ============ -->
+<section class="hero">
+  <div class="hero-inner">
+    <div class="hero-left">
+      <div class="meta-row">
+        <span>Case study<br><strong>banner-design-pro</strong></span>
+        <span>By<strong><br>Saurav Keshari</strong></span>
+        <span>Released<br><strong>April 2026</strong></span>
+        <span>License<br><strong>MIT</strong></span>
+      </div>
+
+      <div class="eyebrow">A Claude Code skill</div>
+      <h1>One command.<br/>Three banners.<br/><em>Zero open tabs.</em></h1>
+      <p class="hero-sub">A skill that turns a single prompt into multi-format, art-directed banners — <em>without leaving your editor.</em></p>
+
+      <div class="cta-row">
+        <a href="https://github.com/sauravg666/banner-design-pro" target="_blank" class="btn btn-primary">★ View on GitHub <span class="arr">↗</span></a>
+        <a href="#install" class="btn">How to install <span class="arr">→</span></a>
+      </div>
+    </div>
+
+    <div class="hero-right">
+      <div class="collage">
+
+        <!-- Sample 1 — Minimalist editorial -->
+        <div class="sample s1">
+          <div class="sample-tag">Minimalist · 1500×500</div>
+          <div class="s1-inner">
+            <h4>Less, said <em>better.</em></h4>
+            <small>— Twitter / X header</small>
+          </div>
+        </div>
+
+        <!-- Sample 2 — Bold typography -->
+        <div class="sample s2">
+          <div class="sample-tag">Bold · 1080²</div>
+          <div class="s2-inner">
+            <h4>SHIP<br/>IT<em>.</em></h4>
+          </div>
+        </div>
+
+        <!-- Sample 3 — Glassmorphism / gradient -->
+        <div class="sample s3">
+          <div class="sample-tag">Glass · 1080×1350</div>
+          <div class="s3-orb"></div>
+          <div class="s3-glass">
+            <h4>Spring drop —<br/>now live.</h4>
+            <small>SHOP →</small>
+          </div>
+        </div>
+
+        <!-- Sample 4 — Editorial / photo-based -->
+        <div class="sample s4">
+          <div class="sample-tag">Editorial · 1584×396</div>
+          <div class="s4-img"></div>
+          <div class="s4-text">
+            <small>Issue 04 — Field Notes</small>
+            <h4>The slow product.</h4>
+            <span class="cta">Read essay →</span>
+          </div>
+        </div>
+
+        <!-- Sample 5 — Neon / cyberpunk -->
+        <div class="sample s5">
+          <div class="s5-inner">
+            <h4>&gt; LAUNCH_2026</h4>
+            <div class="glow-line"></div>
+            <small>// register · 12.04 · 19:00 IST</small>
+          </div>
+          <div class="sample-tag" style="background:#ff00c8;">Neon · 1500×500</div>
+        </div>
+
+        <div class="collage-caption"><strong>5 of 22</strong> art directions · hover any</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ MARQUEE ============ -->
+<div class="marquee">
+  <div class="marquee-track">
+    <span>Facebook covers</span><span>Twitter headers</span><span>LinkedIn banners</span><span>YouTube channel art</span><span>Instagram stories</span><span>Google Display ads</span><span>Website heroes</span><span>Print roll-ups</span>
+    <span>Facebook covers</span><span>Twitter headers</span><span>LinkedIn banners</span><span>YouTube channel art</span><span>Instagram stories</span><span>Google Display ads</span><span>Website heroes</span><span>Print roll-ups</span>
+  </div>
+</div>
+
+<!-- ============ PROBLEM ============ -->
+<section id="problem">
+  <div class="section-inner">
+    <div class="section-header">
+      <div class="section-num">01 — Problem</div>
+      <h2>Banner work is <em>death by a thousand tabs.</em></h2>
+    </div>
+
+    <div class="problem-grid">
+      <div class="problem-card">
+        <div class="num">— 01</div>
+        <h3>You open Figma.</h3>
+        <p>Then Pinterest, for references. Then Midjourney, for the hero visual. Then Photoshop, to crop it to spec. Then six platform docs to look up the correct dimensions. Then back to Figma. You haven't started yet.</p>
+      </div>
+      <div class="problem-card">
+        <div class="num">— 02</div>
+        <h3>Every brief is the same shape.</h3>
+        <p>Pick a platform. Pick an art direction. Match the dimensions. Apply safe zones. Wire up the CTA. Export at 2x. The shape repeats; the work doesn't compound. Nothing remembers what you did last time.</p>
+      </div>
+      <div class="problem-card">
+        <div class="num">— 03</div>
+        <h3>Three options means three times the work.</h3>
+        <p>Stakeholders want options to compare. Rightfully so. But each option is a fresh spiral through the same tabs — and none of the three actually informs the others while you're making them.</p>
+      </div>
+      <div class="problem-card">
+        <div class="num">— 04</div>
+        <h3>The handoff is its own project.</h3>
+        <p>PNGs at the wrong DPI. Filenames that fight version control. Variants that don't track which platform they're for. By the time you're shipping, you've lost an hour to file admin.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ HOW IT WORKS ============ -->
+<section id="how">
+  <div class="section-inner">
+    <div class="section-header">
+      <div class="section-num">02 — How it works</div>
+      <h2>A five-step recipe, <em>baked in.</em></h2>
+    </div>
+
+    <div class="steps">
+      <div class="step">
+        <div class="step-num">01</div>
+        <div class="step-title">
+          <h3>Gather requirements.</h3>
+          <div class="micro">Structured intake</div>
+        </div>
+        <div class="step-body">A guided question flow collects purpose, platform, content, brand, style preference, and quantity. No vibes. No re-asking. The skill knows what it needs before it touches the canvas.</div>
+      </div>
+
+      <div class="step">
+        <div class="step-num">02</div>
+        <div class="step-title">
+          <h3>Research art direction.</h3>
+          <div class="micro">Pinterest sweep + 22 styles</div>
+        </div>
+        <div class="step-body">It pulls live references from Pinterest and selects 2–3 complementary directions from a built-in library of <code>22 art-direction styles</code> — minimalist, glassmorphism, editorial, neon, kawaii, kinetic, and more.</div>
+      </div>
+
+      <div class="step">
+        <div class="step-num">03</div>
+        <div class="step-title">
+          <h3>Generate visuals + layout.</h3>
+          <div class="micro">Gemini Flash · Gemini Pro</div>
+        </div>
+        <div class="step-body">HTML/CSS scaffolds the banner at exact platform dimensions. Backgrounds and patterns ride <code>Gemini 2.5 Flash</code> for speed; hero illustrations and product shots hit <code>Gemini 3 Pro</code> at 4K. Text is overlaid in code, never baked into the image.</div>
+      </div>
+
+      <div class="step">
+        <div class="step-num">04</div>
+        <div class="step-title">
+          <h3>Export to PNG.</h3>
+          <div class="micro">Pixel-perfect Chrome DevTools</div>
+        </div>
+        <div class="step-body">Each banner is screenshotted at exact platform pixel dimensions through Chrome DevTools. Auto-compresses anything over 5 MB. File paths follow a campaign-aware <code>kebab-case</code> convention so version control stays sane.</div>
+      </div>
+
+      <div class="step">
+        <div class="step-num">05</div>
+        <div class="step-title">
+          <h3>Present + iterate.</h3>
+          <div class="micro">Side-by-side review</div>
+        </div>
+        <div class="step-body">All variants surface together with art-direction labels, design rationale, and file paths. Approve, kill, or remix any of them in plain language. The skill iterates until you're done.</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ DEMO TERMINAL ============ -->
+<section id="demo" class="demo-section">
+  <div class="section-inner">
+    <div class="section-header">
+      <div class="section-num">03 — See it run</div>
+      <h2>What it actually <em>looks like.</em></h2>
+    </div>
+
+    <div class="demo-wrap">
+      <div class="demo-text">
+        <h3>A 47-second clip <em>of your weekend back.</em></h3>
+        <p>This is the entire flow — type one slash command, answer four prompts, get three pixel-perfect banners. No screen recording. No hand-waving. Just the real terminal output, replayed.</p>
+        <ul>
+          <li><span>Total time</span><span>~47 sec</span></li>
+          <li><span>User keystrokes</span><span>≈ 12</span></li>
+          <li><span>Tabs opened</span><span>0</span></li>
+          <li><span>Output banners</span><span>3 PNGs</span></li>
+        </ul>
+      </div>
+
+      <div class="terminal" id="terminal">
+        <div class="term-bar">
+          <span class="term-dot r"></span>
+          <span class="term-dot y"></span>
+          <span class="term-dot g"></span>
+          <span class="term-title">claude — banner-design-pro</span>
+          <button class="term-replay" onclick="playTerminal(true)">↻ Replay</button>
+        </div>
+        <div class="term-body" id="termBody"></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ RESULTS MARQUEE ============ -->
+<section id="results" class="results">
+  <div class="results-head">
+    <div class="section-num">04 — Results</div>
+    <h2>Real outputs. <em>Real campaigns.</em></h2>
+  </div>
+
+  <div class="results-track-wrap">
+    <div class="results-track">
+      <!-- Pass 1 — alternating light/dark rhythm: C → A → E → D → B → F -->
+      <div class="banner-tile"><img src="banners/Variant%20C%20%E2%80%94%20Bold%20Type.png" alt="Variant C — Bold Type" loading="lazy" /></div>
+      <div class="banner-tile"><img src="banners/Variant%20A%20%E2%80%94%20Photo-Based.png" alt="Variant A — Photo-Based" loading="lazy" /></div>
+      <div class="banner-tile"><img src="banners/Variant%20E%20%E2%80%94%20Mesh%20Kinetic.png" alt="Variant E — Mesh Kinetic" loading="lazy" /></div>
+      <div class="banner-tile"><img src="banners/Variant%20D%20%E2%80%94%20Brutalist%20Split.png" alt="Variant D — Brutalist Split" loading="lazy" /></div>
+      <div class="banner-tile"><img src="banners/Variant%20B%20%E2%80%94%20Editorial.png" alt="Variant B — Editorial" loading="lazy" /></div>
+      <div class="banner-tile"><img src="banners/Variant%20F%20%E2%80%94%20Knockout.png" alt="Variant F — Knockout" loading="lazy" /></div>
+      <!-- Pass 2 (duplicate for seamless loop) -->
+      <div class="banner-tile"><img src="banners/Variant%20C%20%E2%80%94%20Bold%20Type.png" alt="" loading="lazy" aria-hidden="true" /></div>
+      <div class="banner-tile"><img src="banners/Variant%20A%20%E2%80%94%20Photo-Based.png" alt="" loading="lazy" aria-hidden="true" /></div>
+      <div class="banner-tile"><img src="banners/Variant%20E%20%E2%80%94%20Mesh%20Kinetic.png" alt="" loading="lazy" aria-hidden="true" /></div>
+      <div class="banner-tile"><img src="banners/Variant%20D%20%E2%80%94%20Brutalist%20Split.png" alt="" loading="lazy" aria-hidden="true" /></div>
+      <div class="banner-tile"><img src="banners/Variant%20B%20%E2%80%94%20Editorial.png" alt="" loading="lazy" aria-hidden="true" /></div>
+      <div class="banner-tile"><img src="banners/Variant%20F%20%E2%80%94%20Knockout.png" alt="" loading="lazy" aria-hidden="true" /></div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ STRUCTURE ============ -->
+<section id="structure">
+  <div class="section-inner">
+    <div class="section-header">
+      <div class="section-num">05 — Structure</div>
+      <h2>Two markdown files. <em>That's the whole thing.</em></h2>
+    </div>
+
+    <div class="structure-wrap">
+      <div class="filetree">
+        <div class="tree-row tree-root">
+          <span class="tree-name accent">banner-design-pro/</span>
+        </div>
+
+        <div class="tree-row">
+          <span class="tree-prefix">├──</span>
+          <span class="tree-name">SKILL.md</span>
+          <span class="tree-comment">the brain — workflow + rules</span>
+        </div>
+
+        <div class="tree-row">
+          <span class="tree-prefix">├──</span>
+          <span class="tree-name">README.md</span>
+          <span class="tree-comment">install + companion skills</span>
+        </div>
+
+        <div class="tree-row">
+          <span class="tree-prefix">├──</span>
+          <span class="tree-name">LICENSE</span>
+          <span class="tree-comment">MIT</span>
+        </div>
+
+        <div class="tree-row">
+          <span class="tree-prefix">├──</span>
+          <span class="tree-name dot">.gitignore</span>
+          <span class="tree-comment">build artifacts ignored</span>
+        </div>
+
+        <div class="tree-row">
+          <span class="tree-prefix">└──</span>
+          <span class="tree-name accent">references/</span>
+          <span class="tree-comment">extended docs</span>
+        </div>
+
+        <div class="tree-row tree-nest">
+          <span class="tree-prefix">└──</span>
+          <span class="tree-name">banner-sizes-and-styles.md</span>
+          <span class="tree-comment">22 styles + all platform sizes</span>
+        </div>
+      </div>
+
+      <div class="structure-text">
+        <h3>No installer. No build step.</h3>
+        <p>A Claude Code skill is just a folder. Drop it in <code>~/.claude/skills/</code> and the harness picks it up. The frontmatter on <code>SKILL.md</code> tells Claude when to fire; the body tells it what to do.</p>
+        <ul>
+          <li><span>SKILL.md</span><span>~190 lines</span></li>
+          <li><span>references/banner-sizes-and-styles.md</span><span>~120 lines</span></li>
+          <li><span>Total skill weight</span><span>≈ 12 KB</span></li>
+          <li><span>Runtime cost</span><span>$0</span></li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ INSTALL ============ -->
+<section id="install">
+  <div class="section-inner">
+    <div class="section-header">
+      <div class="section-num">06 — How to install</div>
+      <h2>One line. <em>You're in.</em></h2>
+    </div>
+
+    <div class="install-tabs">
+      <div class="tab active" data-pane="user">macOS / Linux — User skill</div>
+      <div class="tab" data-pane="project">Project skill</div>
+      <div class="tab" data-pane="windows">Windows — PowerShell</div>
+    </div>
+    <div class="install-block">
+      <button class="copy-btn" onclick="copyActive()">Copy</button>
+
+      <div class="pane active" data-pane="user">
+<span class="prompt">$ </span><span class="cmd">git clone</span> <span class="arg">https://github.com/sauravg666/banner-design-pro.git</span> <span class="arg">~/.claude/skills/banner-design-pro</span>
+      </div>
+
+      <div class="pane" data-pane="project">
+<span class="prompt">$ </span><span class="cmd">git clone</span> <span class="arg">https://github.com/sauravg666/banner-design-pro.git</span> <span class="arg">.claude/skills/banner-design-pro</span>
+      </div>
+
+      <div class="pane" data-pane="windows">
+<span class="prompt">PS&gt; </span><span class="cmd">git clone</span> <span class="arg">https://github.com/sauravg666/banner-design-pro.git</span> <span class="arg">"$env:USERPROFILE\.claude\skills\banner-design-pro"</span>
+      </div>
+    </div>
+
+    <div class="post-install">
+      <strong>Then →</strong> Restart Claude Code. Type <code>/banner-design-pro</code>. Answer four questions. You'll have three banners before your coffee gets cold.
+    </div>
+  </div>
+</section>
+
+<!-- ============ COMPANION ============ -->
+<section>
+  <div class="section-inner">
+    <div class="section-header">
+      <div class="section-num">07 — Composes with</div>
+      <h2>It plays well with <em>others.</em></h2>
+    </div>
+
+    <div class="companion-grid">
+      <div class="companion-card">
+        <code>ui-ux-pro-max</code>
+        <p>Design intelligence. Palettes, typography pairings, layout heuristics across 50+ styles and 161 product types.</p>
+      </div>
+      <div class="companion-card">
+        <code>frontend-design</code>
+        <p>HTML/CSS scaffolding for the banner shell. Safe zones, contrast ratios, dimension presets — handled.</p>
+      </div>
+      <div class="companion-card">
+        <code>ai-artist</code>
+        <p>6,000+ image-prompt examples to seed Gemini with art direction that doesn't look like every other AI image.</p>
+      </div>
+      <div class="companion-card">
+        <code>ai-multimodal</code>
+        <p>Batch image generation across Gemini 2.5 Flash and Gemini 3 Pro. Aspect-ratio aware. 2K and 4K output.</p>
+      </div>
+      <div class="companion-card">
+        <code>chrome-devtools</code>
+        <p>Pixel-perfect PNG export at exact platform dimensions, with auto-compression over 5 MB built in.</p>
+      </div>
+      <div class="companion-card" style="display:flex;flex-direction:column;justify-content:center;">
+        <p style="margin-top:0;font-style:italic;font-family:var(--serif);font-size:18px;color:var(--ink);">All optional. The skill degrades gracefully if a companion is missing.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ CTA ============ -->
+<section class="cta-block">
+  <h2>Stop opening tabs. <em>Start shipping.</em></h2>
+  <p>banner-design-pro is open source, MIT-licensed, and lives wherever you do your real work — inside Claude Code.</p>
+  <div class="cta-row" style="justify-content:center;">
+    <a href="https://github.com/sauravg666/banner-design-pro" target="_blank" class="btn btn-primary">View on GitHub <span class="arr">↗</span></a>
+    <a href="#install" class="btn">How to install <span class="arr">→</span></a>
+  </div>
+</section>
+
+<!-- ============ FOOTER ============ -->
+<footer>
+  <div>
+    <span>banner-design-pro</span> &nbsp;·&nbsp; <span>v1.0.0</span> &nbsp;·&nbsp; <span>MIT</span>
+  </div>
+  <div>
+    Made by <a href="https://github.com/sauravg666" target="_blank">Saurav Keshari</a> &nbsp;·&nbsp; April 2026
+  </div>
+</footer>
+
+<script>
+  // Tab switching
+  document.querySelectorAll('.tab').forEach(t => {
+    t.addEventListener('click', () => {
+      const pane = t.dataset.pane;
+      document.querySelectorAll('.tab').forEach(x => x.classList.remove('active'));
+      document.querySelectorAll('.pane').forEach(x => x.classList.remove('active'));
+      t.classList.add('active');
+      document.querySelector('.pane[data-pane="' + pane + '"]').classList.add('active');
+    });
+  });
+
+  // Copy active install command
+  function copyActive() {
+    const active = document.querySelector('.pane.active');
+    const text = active.innerText.replace(/^\$\s|^PS>\s/, '').trim();
+    navigator.clipboard.writeText(text);
+    const btn = document.querySelector('.copy-btn');
+    const orig = btn.innerText;
+    btn.innerText = 'Copied ✓';
+    btn.style.color = 'var(--accent)';
+    btn.style.borderColor = 'var(--accent)';
+    setTimeout(() => {
+      btn.innerText = orig;
+      btn.style.color = '';
+      btn.style.borderColor = '';
+    }, 1600);
+  }
+
+  // ============ TERMINAL TYPEWRITER ============
+  const termBody = document.getElementById('termBody');
+  let termTimers = [];
+  let termRunning = false;
+
+  const script = [
+    { kind: 'type', text: '$ claude', class: 'c-cmd', delay: 700 },
+    { kind: 'line', text: '◇ Welcome to Claude Code · Opus 4.7', class: 'c-dim', delay: 500 },
+    { kind: 'line', text: '', delay: 250 },
+    { kind: 'type', text: '> /banner-design-pro', class: 'c-prompt', delay: 800 },
+    { kind: 'line', text: '', delay: 200 },
+    { kind: 'line', text: '🎨  banner-design-pro v1.0.0', class: 'c-accent', delay: 350 },
+    { kind: 'line', text: '    Multi-format creative banner system', class: 'c-dim', delay: 600 },
+    { kind: 'line', text: '', delay: 250 },
+    { kind: 'line', text: '?  What is the banner for?', class: 'c-q', delay: 250 },
+    { kind: 'line', text: '   ▸ Social media cover/header', class: 'c-pick', delay: 120 },
+    { kind: 'line', text: '     Ad banner', class: 'c-dim', delay: 120 },
+    { kind: 'line', text: '     Website hero', class: 'c-dim', delay: 700 },
+    { kind: 'line', text: '', delay: 200 },
+    { kind: 'line', text: '?  Which platform?', class: 'c-q', delay: 250 },
+    { kind: 'line', text: '   ▸ Twitter/X header  (1500×500)', class: 'c-pick', delay: 700 },
+    { kind: 'line', text: '', delay: 200 },
+    { kind: 'line', text: '?  Style direction?', class: 'c-q', delay: 250 },
+    { kind: 'line', text: '   ▸ Pick for me', class: 'c-pick', delay: 700 },
+    { kind: 'line', text: '', delay: 200 },
+    { kind: 'line', text: '?  How many options?', class: 'c-q', delay: 250 },
+    { kind: 'line', text: '   ▸ 3', class: 'c-pick', delay: 800 },
+    { kind: 'line', text: '', delay: 250 },
+    { kind: 'line', text: '⠋  Researching art direction on Pinterest…', class: 'c-spin', delay: 850 },
+    { kind: 'line', text: '✓  Selected: Minimalist · Bold Typography · Editorial', class: 'c-ok', delay: 600 },
+    { kind: 'line', text: '⠙  Generating visuals  ·  Gemini 2.5 Flash  ·  3:2  ·  2K', class: 'c-spin', delay: 850 },
+    { kind: 'line', text: '⠹  Composing layouts at 1500×500…', class: 'c-spin', delay: 700 },
+    { kind: 'line', text: '⠸  Exporting PNGs via Chrome DevTools…', class: 'c-spin', delay: 700 },
+    { kind: 'line', text: '', delay: 300 },
+    { kind: 'line', text: '✓  3 banners ready', class: 'c-ok', delay: 350 },
+    { kind: 'line', text: '', delay: 200 },
+    { kind: 'line', text: '   assets/banners/launch-week/', class: 'c-path', delay: 200 },
+    { kind: 'line', text: '   ├── minimalist-1500x500.png         412 KB', class: 'c-file', delay: 180 },
+    { kind: 'line', text: '   ├── bold-typography-1500x500.png    498 KB', class: 'c-file', delay: 180 },
+    { kind: 'line', text: '   └── editorial-1500x500.png          387 KB', class: 'c-file', delay: 350 },
+    { kind: 'line', text: '', delay: 200 },
+    { kind: 'line', text: '   Done in 47s.', class: 'c-dim', delay: 1500 },
+  ];
+
+  function clearTerm() {
+    termTimers.forEach(t => clearTimeout(t));
+    termTimers = [];
+    termBody.innerHTML = '';
+  }
+
+  function appendLine(text, cls) {
+    const span = document.createElement('span');
+    span.className = 'term-line ' + (cls || '');
+    span.textContent = text + '\n';
+    termBody.appendChild(span);
+    termBody.scrollTop = termBody.scrollHeight;
+  }
+
+  function typeInto(text, cls, done) {
+    const span = document.createElement('span');
+    span.className = 'term-line ' + (cls || '');
+    termBody.appendChild(span);
+    const cursor = document.createElement('span');
+    cursor.className = 'term-cursor';
+    span.appendChild(cursor);
+    let i = 0;
+    function tick() {
+      if (i < text.length) {
+        cursor.before(document.createTextNode(text[i]));
+        i++;
+        const ch = text[i - 1];
+        const wait = (ch === ' ') ? 30 : 24 + Math.random() * 30;
+        termTimers.push(setTimeout(tick, wait));
+      } else {
+        cursor.remove();
+        span.appendChild(document.createTextNode('\n'));
+        termTimers.push(setTimeout(done, 0));
+      }
+    }
+    tick();
+  }
+
+  function playTerminal(force) {
+    if (termRunning && !force) return;
+    clearTerm();
+    termRunning = true;
+    let i = 0;
+    function next() {
+      if (i >= script.length) {
+        termRunning = false;
+        // loop after pause
+        termTimers.push(setTimeout(() => playTerminal(true), 3500));
+        return;
+      }
+      const step = script[i++];
+      if (step.kind === 'type') {
+        typeInto(step.text, step.class, () => {
+          termTimers.push(setTimeout(next, step.delay || 200));
+        });
+      } else {
+        appendLine(step.text, step.class);
+        termTimers.push(setTimeout(next, step.delay || 200));
+      }
+    }
+    next();
+  }
+
+  // Auto-play once terminal scrolls into view
+  const termObserver = new IntersectionObserver((entries) => {
+    entries.forEach(e => {
+      if (e.isIntersecting && !termRunning) {
+        playTerminal(false);
+        termObserver.disconnect();
+      }
+    });
+  }, { threshold: 0.35 });
+  termObserver.observe(document.getElementById('terminal'));
+</script>
+
+</body>
+</html>
